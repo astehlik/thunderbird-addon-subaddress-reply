@@ -27,7 +27,7 @@ class LocalesTest(unittest.TestCase):
         for name, pattern in {
             "manifest.json": r"__MSG_(\w+)__",
             "options.html": r'data-i18n="(\w+)"',
-            "options.js": r'getMessage\("(\w+)"\)',
+            "options.js": r'getMessage\("(\w+)"',
             "popup.html": r'data-i18n="(\w+)"',
             "sender.js": r'"(senderChanged|suggestTooltip)"',
         }.items():

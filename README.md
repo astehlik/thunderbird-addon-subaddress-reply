@@ -20,6 +20,9 @@ keeps a sender that you have chosen yourself. To change or remove the saved suba
 and choose "Update" or "Remove". If the message uses the removed subaddress, the sender changes back to your main address.
 Thunderbird keeps it in the field `X-SUBADDRESS` of the vCard, but does not show this field in the address book.
 
+To remove all saved subaddresses, click "Remove from all contacts" in the settings. Do this before you deactivate the setting or
+remove the Add-on, because they stay in the contacts otherwise.
+
 A tick on the "Subaddress" button shows that the Add-on has changed the sender, the tooltip contains the address.
 
 To move the button next to "Send", right-click the toolbar, choose "Customize…" and drag it there.

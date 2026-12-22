@@ -98,8 +98,11 @@ class ReplyTest(unittest.TestCase):
         self.assertTrue(self.change_options(useContacts=True)["useContacts"])
         self.thunderbird.run(REPLACE_CONTACTS_SCRIPT, ["\r\n".join(lines) + "\r\n" for lines in contacts])
 
+    def read_contacts(self):
+        return self.thunderbird.run(READ_CONTACTS_SCRIPT)
+
     def read_contact(self):
-        [vcard] = self.thunderbird.run(READ_CONTACTS_SCRIPT)
+        [vcard] = self.read_contacts()
         return vcard.split("\r\n")
 
     def use_separators(self, separators):
@@ -246,6 +249,19 @@ class ReplyTest(unittest.TestCase):
                     [["Sender changed to tim+saved@mymail.tld", "Tim <tim+saved@mymail.tld>"]],
                     self.suggest({"type": text, "popup": False}),
                 )
+
+    def test_removes_subaddresses_from_all_contacts(self):
+        self.use_saved_subaddresses()
+        before = "Contacts with a saved subaddress: 2"
+        contacts = self.read_contacts()
+        self.assertEqual([before, before], self.change_options(removal="cancel"))
+        self.assertEqual(contacts, self.read_contacts())
+
+        self.assertEqual([before, "Contacts with a saved subaddress: 0"], self.change_options(removal="confirm"))
+        contacts = "".join(self.read_contacts())
+        self.assertNotIn("X-SUBADDRESS", contacts)
+        self.assertIn("info@a-company.tld", contacts)
+        self.assertIn("info@b-company.tld", contacts)
 
     def test_keeps_chosen_subaddress_after_changing_recipient(self):
         self.use_saved_subaddresses()

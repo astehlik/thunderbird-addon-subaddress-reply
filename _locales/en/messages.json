@@ -60,5 +60,30 @@
     },
     "updateContact": {
         "message": "Update"
+    },
+    "savedContacts": {
+        "message": "Contacts with a saved subaddress: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "removeFromAllContacts": {
+        "message": "Remove from all contacts"
+    },
+    "confirmRemoval": {
+        "message": "Remove the saved subaddresses from all contacts? This cannot be undone."
+    },
+    "cancel": {
+        "message": "Cancel"
+    },
+    "failedContacts": {
+        "message": "Contacts that could not be changed: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

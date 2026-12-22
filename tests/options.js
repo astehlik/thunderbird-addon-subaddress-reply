@@ -1,6 +1,9 @@
 /* exported changeOptions */
-/** Changes the settings on the real settings page and returns their values after opening it again. */
-async function changeOptions(addonId, { separators, useContacts }) {
+/**
+ * Changes the settings on the real settings page and returns their values after opening it again. With the removal
+ * "confirm" or "cancel" it clicks "Remove from all contacts" and returns the number of contacts before and after that.
+ */
+async function changeOptions(addonId, { separators, useContacts, removal }) {
     const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
     const { extension } = WebExtensionPolicy.getByID(addonId);
     const url = extension.manifest.options_ui.page;
@@ -57,6 +60,26 @@ async function changeOptions(addonId, { separators, useContacts }) {
             }
             userInput.destruct();
             return true;
+        })()`);
+    }
+    if (removal) {
+        return await inOptionsPage(`(() => {
+            const get = (id) => content.document.getElementById(id);
+            const isVisible = (id) => get(id).getClientRects().length > 0;
+            if (!content.removalStarted) {
+                if (!isVisible("remove-all")) {
+                    return null;
+                }
+                content.removalStarted = true;
+                content.countBefore = get("saved-count").textContent;
+                get("remove-all").click();
+                if (!isVisible("confirm-removal")) {
+                    return "no confirmation";
+                }
+                get("${removal}-removal").click();
+                return null;
+            }
+            return isVisible("confirmation") ? null : [content.countBefore, get("saved-count").textContent];
         })()`);
     }
     return await inOptionsPage(

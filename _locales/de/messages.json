@@ -60,5 +60,30 @@
     },
     "updateContact": {
         "message": "Aktualisieren"
+    },
+    "savedContacts": {
+        "message": "Kontakte mit gespeicherter Subadresse: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "removeFromAllContacts": {
+        "message": "Aus allen Kontakten entfernen"
+    },
+    "confirmRemoval": {
+        "message": "Die gespeicherten Subadressen aus allen Kontakten entfernen? Das lässt sich nicht rückgängig machen."
+    },
+    "cancel": {
+        "message": "Abbrechen"
+    },
+    "failedContacts": {
+        "message": "Kontakte, die nicht geändert werden konnten: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }
