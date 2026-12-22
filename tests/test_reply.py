@@ -10,6 +10,12 @@ SUGGEST_SCRIPT = pathlib.Path(__file__).with_name("suggest.js").read_text()
 
 ADDON_ID = "subaddress-reply@swebhosting.de"
 
+STOP_BACKGROUND_SCRIPT = """async (id) => {
+    const { extension } = WebExtensionPolicy.getByID(id);
+    await extension.terminateBackground();
+    return extension.backgroundState;
+}"""
+
 PREFS = {
     "mail.accountmanager.accounts": "account1,account2",
     "mail.accountmanager.defaultaccount": "account1",
@@ -134,6 +140,10 @@ class ReplyTest(unittest.TestCase):
         [[message, sender]] = self.suggest({})
         self.assertIn("recipient", message)
         self.assertEqual("Tim <tim@mymail.tld>", sender)
+
+    def test_uses_subaddress_after_background_page_was_stopped(self):
+        self.assertEqual("stopped", self.thunderbird.run(STOP_BACKGROUND_SCRIPT, ADDON_ID))
+        self.assertEqual("Tim <tim+list@mymail.tld>", self.reply("To: tim+list@mymail.tld"))
 
     def test_uses_plus_subaddress(self):
         self.assertEqual("Tim <tim+list@mymail.tld>", self.reply("To: tim+list@mymail.tld"))
