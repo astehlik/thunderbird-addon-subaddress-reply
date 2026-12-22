@@ -1,0 +1,77 @@
+:root {
+    color-scheme: light dark;
+    font: message-box;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+form,
+section {
+    display: grid;
+    gap: 8px;
+}
+
+section {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+#saved-subaddress {
+    flex: 1;
+    font-weight: 600;
+}
+
+button,
+input:not([type="checkbox"]) {
+    box-sizing: border-box;
+    min-height: 30px;
+    padding: 4px 12px;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    color: inherit;
+    font: inherit;
+}
+
+input:not([type="checkbox"]) {
+    padding-inline: 8px;
+    background: Field;
+}
+
+button:hover:enabled {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+button.primary {
+    border-color: transparent;
+    background: AccentColor;
+    color: AccentColorText;
+}
+
+button.primary:hover:enabled {
+    background: color-mix(in srgb, AccentColor 85%, CanvasText);
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+:focus-visible {
+    outline: 2px solid AccentColor;
+    outline-offset: 1px;
+}

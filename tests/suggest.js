@@ -1,7 +1,10 @@
 /* exported suggest */
 /**
  * Runs the steps in one compose window and returns the suggestion and the sender after each of them.
- * A step enters the recipients "to", opens the popup and clicks "Use", after changing the suggestion to "edit".
+ * A step enters the recipients "to", opens the popup, changes the suggestion to "edit" and clicks "Use", if there is such a
+ * button. With the action "save" it saves the subaddress in the contact, with "remove" it only removes the saved one. Steps
+ * with "popup: false" return the tooltip of the marked button instead of the suggestion. "from" and "identity" change the
+ * sender before that, "type" enters the start of a contact with the keyboard and accepts the completion.
  */
 async function suggest(addonId, steps, repliedTo) {
     const { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
@@ -17,6 +20,7 @@ async function suggest(addonId, steps, repliedTo) {
         throw new Error("Timeout: " + what);
     };
 
+    MailServices.accounts.defaultAccount.defaultIdentity.fullName = "Tim";
     const root = MailServices.accounts.defaultAccount.incomingServer.rootFolder;
     const localRoot = root.QueryInterface(Ci.nsIMsgLocalMailFolder);
     const folder = localRoot.createLocalSubfolder("suggest" + Date.now()).QueryInterface(Ci.nsIMsgLocalMailFolder);
@@ -57,26 +61,88 @@ async function suggest(addonId, steps, repliedTo) {
             });
 
         const results = [];
-        for (const { to, edit } of steps) {
+        for (const { to, edit, action, popup: usePopup = true, from: newFrom, identity, type } of steps) {
+            if (identity) {
+                from.selectedItem = [...compose.document.querySelectorAll("#msgIdentityPopup menuitem")].find((item) =>
+                    item.getAttribute("value")?.includes(identity),
+                );
+                compose.LoadIdentity(false);
+            }
+            if (newFrom) {
+                compose.MakeFromFieldEditable(true);
+                from.value = newFrom;
+            }
             if (to) {
                 compose.document
                     .querySelectorAll("#toAddrContainer mail-address-pill")
                     .forEach((pill) => pill.remove());
+                compose.onRecipientsChanged();
+                await sleep(500);
                 const input = compose.document.getElementById("toAddrInput");
                 input.value = to.join(", ");
                 compose.recipientAddPills(input);
             }
+            if (type) {
+                const processor = Cc["@mozilla.org/text-input-processor;1"].createInstance(Ci.nsITextInputProcessor);
+                processor.beginInputTransactionForTests(compose);
+                const press = (key, keyCode = 0) => {
+                    const event = new compose.KeyboardEvent("", { key, keyCode });
+                    processor.keydown(event);
+                    processor.keyup(event);
+                };
+                const input = compose.document.getElementById("toAddrInput");
+                input.focus();
+                for (const character of type) {
+                    press(character);
+                    await sleep(50);
+                }
+                await waitFor("completed address", () => input.value.length > type.length);
+                await sleep(1000);
+                press("Enter", 13);
+            }
+            if (!usePopup) {
+                // There is no event for "the add-on decided to do nothing".
+                await sleep(1500);
+                results.push([button.getAttribute("badge") ? button.getAttribute("tooltiptext") : null, from.value]);
+                continue;
+            }
             button.click();
             const popup = await waitFor("popup", findPopup);
             const suggestion = await waitFor("suggestion", () =>
-                inPopup(popup, "form.hidden ? { missing: missing.textContent } : { value: input.value }"),
+                inPopup(
+                    popup,
+                    "form.hidden ? { missing: missing.textContent } : { value: input.value, saved: !content.document.getElementById('saved').hidden }",
+                ),
             );
             if (suggestion.missing) {
                 results.push([suggestion.missing, from.value]);
                 continue;
             }
             const value = JSON.stringify(edit ?? suggestion.value);
-            await inPopup(popup, `(input.value = ${value}, form.querySelector("button").click(), true)`);
+            if (action === "remove") {
+                await inPopup(popup, '(content.document.getElementById("remove").click(), true)');
+                await waitFor("removed subaddress", () =>
+                    inPopup(popup, 'content.document.getElementById("saved").hidden'),
+                );
+                popup.closest("panel").hidePopup();
+                await waitFor("closed popup", () => !findPopup());
+                results.push([suggestion.value, from.value]);
+                continue;
+            }
+            const selector = (
+                action === "save" ? ["#use-and-save", "#update"] : ["#use", "#saved:not([hidden]) #use-saved"]
+            )
+                .map((id) => id + ":not([hidden])")
+                .join();
+            const hasButton = await inPopup(
+                popup,
+                `(input.value = ${value}, input.dispatchEvent(new content.Event("input")), { found: Boolean(content.document.querySelector("${selector}")) })`,
+            );
+            if (hasButton.found) {
+                await inPopup(popup, `(content.document.querySelector("${selector}").click(), true)`);
+            } else {
+                popup.closest("panel").hidePopup();
+            }
             await waitFor("closed popup", () => !findPopup());
             results.push([suggestion.value, from.value]);
         }

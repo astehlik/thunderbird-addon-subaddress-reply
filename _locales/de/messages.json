@@ -31,5 +31,34 @@
     },
     "recipientMissing": {
         "message": "Zuerst einen Empfänger unter „An“ eintragen."
+    },
+    "useContactsLabel": {
+        "message": "Subadressen in Kontakten speichern"
+    },
+    "useContactsHint": {
+        "message": "Speichert auf Wunsch eine Subadresse im Kontakt des Empfängers. Neue Nachrichten an diesen Kontakt verwenden sie dann automatisch. Thunderbird fragt dafür nach Zugriff auf die Adressbücher."
+    },
+    "useAndSave": {
+        "message": "Verwenden und im Kontakt speichern"
+    },
+    "savedInContact": {
+        "message": "Im Kontakt gespeichert:"
+    },
+    "removeFromContact": {
+        "message": "Entfernen"
+    },
+    "contactNotChanged": {
+        "message": "Der Kontakt konnte nicht geändert werden."
+    },
+    "senderChanged": {
+        "message": "Absender geändert in $ADDRESS$",
+        "placeholders": {
+            "address": {
+                "content": "$1"
+            }
+        }
+    },
+    "updateContact": {
+        "message": "Aktualisieren"
     }
 }

@@ -1,5 +1,6 @@
-/* exported changeSeparators */
-async function changeSeparators(addonId, separators) {
+/* exported changeOptions */
+/** Changes the settings on the real settings page and returns their values after opening it again. */
+async function changeOptions(addonId, { separators, useContacts }) {
     const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
     const { extension } = WebExtensionPolicy.getByID(addonId);
     const url = extension.manifest.options_ui.page;
@@ -42,7 +43,23 @@ async function changeSeparators(addonId, separators) {
         }
     };
 
-    const value = JSON.stringify(separators);
-    await inOptionsPage(`(input.value = ${value}, input.dispatchEvent(new content.Event("change")), true)`);
-    return await inOptionsPage("input.value");
+    if (separators !== undefined) {
+        const value = JSON.stringify(separators);
+        await inOptionsPage(`(input.value = ${value}, input.dispatchEvent(new content.Event("change")), true)`);
+    }
+    if (useContacts !== undefined) {
+        // Thunderbird only allows to request permissions while it handles a user input.
+        await inOptionsPage(`(() => {
+            const checkbox = content.document.getElementById("use-contacts");
+            const userInput = content.windowUtils.setHandlingUserInput(true);
+            if (checkbox.checked !== ${useContacts}) {
+                checkbox.click();
+            }
+            userInput.destruct();
+            return true;
+        })()`);
+    }
+    return await inOptionsPage(
+        '({ separators: input.value, useContacts: content.document.getElementById("use-contacts").checked })',
+    );
 }

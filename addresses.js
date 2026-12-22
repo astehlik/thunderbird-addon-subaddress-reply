@@ -25,6 +25,42 @@ export async function extractAddressPartsFromHeader(header) {
     };
 }
 
+export function detectSubaddress(identityMail, relatedRecipients, separators) {
+    const identitySeparatorIndex = identityMail.lastIndexOf("@");
+    if (identitySeparatorIndex < 1) {
+        return undefined;
+    }
+
+    const identityLocal = identityMail.slice(0, identitySeparatorIndex).toLowerCase();
+    const identityDomain = identityMail.slice(identitySeparatorIndex).toLowerCase();
+
+    for (const separator of separators) {
+        const prefix = identityLocal + separator;
+        const subaddress = relatedRecipients.find((recipient) => {
+            const candidate = recipient.toLowerCase();
+            return (
+                candidate.startsWith(prefix) &&
+                candidate.endsWith(identityDomain) &&
+                candidate.length > prefix.length + identityDomain.length
+            );
+        });
+        if (subaddress) {
+            return subaddress;
+        }
+    }
+    return undefined;
+}
+
+export async function findRecipientAddress(recipients) {
+    for (const recipient of [recipients].flat()) {
+        const parts = await extractAddressPartsFromHeader(recipient);
+        if (parts?.address.includes("@")) {
+            return parts.address;
+        }
+    }
+    return null;
+}
+
 /** Longest part before the "@" that RFC 5321 allows. */
 const MAX_LOCAL_LENGTH = 64;
 

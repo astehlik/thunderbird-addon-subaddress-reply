@@ -29,6 +29,7 @@ class LocalesTest(unittest.TestCase):
             "options.html": r'data-i18n="(\w+)"',
             "options.js": r'getMessage\("(\w+)"\)',
             "popup.html": r'data-i18n="(\w+)"',
+            "sender.js": r'"(senderChanged|suggestTooltip)"',
         }.items():
             found = re.findall(pattern, (ROOT / name).read_text(encoding="utf-8"))
             self.assertTrue(found, name)

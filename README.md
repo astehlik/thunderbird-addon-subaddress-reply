@@ -14,6 +14,14 @@ An example:
 For new messages, enter a recipient and click "Subaddress" in the toolbar of the compose window. For info@a-company.tld the
 Add-on suggests tim+a-company@mymail.tld as the sender. You can change the suggestion before you use it.
 
+The Add-on can also save the subaddress in the contact of the recipient. Activate this in the settings and click "Use and save
+in contact". When you enter this contact as the first recipient of a new message, the Add-on sets the sender automatically. It
+keeps a sender that you have chosen yourself. To change or remove the saved subaddress, click "Subaddress" again
+and choose "Update" or "Remove". If the message uses the removed subaddress, the sender changes back to your main address.
+Thunderbird keeps it in the field `X-SUBADDRESS` of the vCard, but does not show this field in the address book.
+
+A tick on the "Subaddress" button shows that the Add-on has changed the sender, the tooltip contains the address.
+
 To move the button next to "Send", right-click the toolbar, choose "Customize…" and drag it there.
 
 ## Installation
@@ -56,6 +64,9 @@ recipient are the wrong way round. Thunderbird does not recognize the subaddress
 follow-up to your own message. The Add-on does not change this. Replies to messages from other people are not affected,
 so use an address that is not set up in Thunderbird to test the Add-on.
 
+Thunderbird does not tell the Add-on when you add more recipients, change their order or select another account. The sender is
+not adjusted in these cases, so check the "From" field before you send the message.
+
 ## Permissions
 
 These permissions are required by the Add-on for these reasons:
@@ -66,7 +77,8 @@ We fetch the Compose details to check if the created message is a reply to a mes
 
 If it is a reply we set the From-Address to the subaddress if required.
 
-For suggestions we read the first recipient and set the From-Address when you click "Use".
+For suggestions we read the first recipient and set the From-Address when you click "Use" or when a subaddress is saved in the
+contact of the recipient.
 
 ### `messagesRead`
 
@@ -76,6 +88,11 @@ was sent to a subaddress.
 ### `storage`
 
 We save the separators from the settings.
+
+### `addressBooks` (optional)
+
+We read and save the subaddress in the contact of the recipient. Thunderbird only asks for this permission when you activate
+it in the settings.
 
 ## Tests
 
