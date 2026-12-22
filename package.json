@@ -1,5 +1,6 @@
 {
     "private": true,
+    "license": "MPL-2.0",
     "scripts": {
         "format": "prettier --write .",
         "lint": "prettier --check . && eslint --max-warnings 0 .",
