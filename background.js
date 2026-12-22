@@ -8,7 +8,11 @@ function buildNewFrom(address, name) {
     if (!name) {
         return address;
     }
-    return name + " <" + address + ">";
+    const needsQuoting = /[()<>\[\]:;@\\,."]/.test(name) || /^\s|\s$/.test(name);
+    const displayName = needsQuoting
+        ? '"' + name.replace(/([\\"])/g, '\\$1') + '"'
+        : name;
+    return displayName + " <" + address + ">";
 }
 
 async function extractAddressPartsFromHeader(header) {
