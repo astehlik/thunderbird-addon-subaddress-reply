@@ -3,6 +3,8 @@
 This Thunderbird Add-on handles replying to a messages that were sent to a
 [subaddess](https://en.wikipedia.org/wiki/Email_address#Subaddressing).
 
+It requires Thunderbird 128 or newer.
+
 An example:
 
 1. You primary mail address is tim@mymail.tld
@@ -29,11 +31,6 @@ in your mail address e.g. tim+a-company@mymail.tld
 ## Permissions
 
 These permissions are required by the Add-on for these reasons:
-
-### `tabs`
-
-Watch for new tabs of type `messageCompose` with an event listener to `browser.tabs.onCreated`. We need
-the `tab.id` to fetch the Compose details.
 
 ### `compose`
 
