@@ -66,6 +66,9 @@ The first run for each version downloads that Thunderbird release and builds an 
 
 The "CI" workflow also runs every week to find problems with new Thunderbird versions.
 
+To try out a pull request or the current state of `main` in your own Thunderbird, open the workflow run on GitHub and
+download the `.xpi` file under "Artifacts" (requires a GitHub login).
+
 ## Linting
 
 ```

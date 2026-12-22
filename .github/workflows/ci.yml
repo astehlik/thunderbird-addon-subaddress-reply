@@ -59,6 +59,22 @@ jobs:
           GH_TOKEN: ${{ matrix.name == 'zizmor' && github.token || '' }}
         run: ${{ matrix.run }}
 
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/build.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/*.xpi
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
+
   test:
     name: Thunderbird ${{ matrix.thunderbird }}
     runs-on: ubuntu-latest
