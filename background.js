@@ -70,7 +70,7 @@ async function handleTabCreation(tab) {
     if (composeDetails.type !== "reply") {
         return;
     }
-    if (!composeDetails.relatedMessageId) {
+    if (composeDetails.relatedMessageId == null) {
         return;
     }
 
