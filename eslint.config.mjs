@@ -17,6 +17,7 @@ export default [
             sourceType: "script",
             globals: {
                 ChromeUtils: "readonly",
+                Cc: "readonly",
                 Ci: "readonly",
                 Services: "readonly",
                 WebExtensionPolicy: "readonly",

@@ -31,5 +31,59 @@
     },
     "recipientMissing": {
         "message": "Enter a recipient in \"To\" first."
+    },
+    "useContactsLabel": {
+        "message": "Save subaddresses in contacts"
+    },
+    "useContactsHint": {
+        "message": "Lets you save a subaddress in the contact of the recipient. New messages to this contact then use it automatically. Thunderbird asks for access to your address books."
+    },
+    "useAndSave": {
+        "message": "Use and save in contact"
+    },
+    "savedInContact": {
+        "message": "Saved in contact:"
+    },
+    "removeFromContact": {
+        "message": "Remove"
+    },
+    "contactNotChanged": {
+        "message": "The contact could not be changed."
+    },
+    "senderChanged": {
+        "message": "Sender changed to $ADDRESS$",
+        "placeholders": {
+            "address": {
+                "content": "$1"
+            }
+        }
+    },
+    "updateContact": {
+        "message": "Update"
+    },
+    "savedContacts": {
+        "message": "Contacts with a saved subaddress: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "removeFromAllContacts": {
+        "message": "Remove from all contacts"
+    },
+    "confirmRemoval": {
+        "message": "Remove the saved subaddresses from all contacts? This cannot be undone."
+    },
+    "cancel": {
+        "message": "Cancel"
+    },
+    "failedContacts": {
+        "message": "Contacts that could not be changed: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

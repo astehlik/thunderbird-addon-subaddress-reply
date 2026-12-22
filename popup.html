@@ -2,16 +2,29 @@
 <html>
     <head>
         <meta charset="utf-8" />
-        <meta name="color-scheme" content="light dark" />
         <title>Reply with subaddress</title>
+        <link rel="stylesheet" href="style.css" />
         <script type="module" src="popup.js"></script>
     </head>
     <body>
+        <section id="saved" hidden>
+            <span data-i18n="savedInContact"></span>
+            <div class="row">
+                <span id="saved-subaddress"></span>
+                <button id="use-saved" data-i18n="useSender"></button>
+                <button id="remove" data-i18n="removeFromContact"></button>
+            </div>
+        </section>
         <form id="suggestion" hidden>
             <label for="subaddress" data-i18n="senderLabel"></label>
             <input id="subaddress" type="email" size="40" required />
-            <button data-i18n="useSender"></button>
+            <div class="row">
+                <button id="use" class="primary" data-i18n="useSender"></button>
+                <button id="use-and-save" data-i18n="useAndSave"></button>
+                <button id="update" class="primary" data-i18n="updateContact"></button>
+            </div>
         </form>
+        <p id="contact-not-changed" data-i18n="contactNotChanged" hidden></p>
         <p id="recipient-missing" data-i18n="recipientMissing" hidden></p>
     </body>
 </html>

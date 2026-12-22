@@ -31,5 +31,59 @@
     },
     "recipientMissing": {
         "message": "Zuerst einen Empfänger unter „An“ eintragen."
+    },
+    "useContactsLabel": {
+        "message": "Subadressen in Kontakten speichern"
+    },
+    "useContactsHint": {
+        "message": "Speichert auf Wunsch eine Subadresse im Kontakt des Empfängers. Neue Nachrichten an diesen Kontakt verwenden sie dann automatisch. Thunderbird fragt dafür nach Zugriff auf die Adressbücher."
+    },
+    "useAndSave": {
+        "message": "Verwenden und im Kontakt speichern"
+    },
+    "savedInContact": {
+        "message": "Im Kontakt gespeichert:"
+    },
+    "removeFromContact": {
+        "message": "Entfernen"
+    },
+    "contactNotChanged": {
+        "message": "Der Kontakt konnte nicht geändert werden."
+    },
+    "senderChanged": {
+        "message": "Absender geändert in $ADDRESS$",
+        "placeholders": {
+            "address": {
+                "content": "$1"
+            }
+        }
+    },
+    "updateContact": {
+        "message": "Aktualisieren"
+    },
+    "savedContacts": {
+        "message": "Kontakte mit gespeicherter Subadresse: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
+    },
+    "removeFromAllContacts": {
+        "message": "Aus allen Kontakten entfernen"
+    },
+    "confirmRemoval": {
+        "message": "Die gespeicherten Subadressen aus allen Kontakten entfernen? Das lässt sich nicht rückgängig machen."
+    },
+    "cancel": {
+        "message": "Abbrechen"
+    },
+    "failedContacts": {
+        "message": "Kontakte, die nicht geändert werden konnten: $COUNT$",
+        "placeholders": {
+            "count": {
+                "content": "$1"
+            }
+        }
     }
 }

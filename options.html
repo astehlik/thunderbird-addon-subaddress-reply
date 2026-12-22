@@ -2,8 +2,8 @@
 <html>
     <head>
         <meta charset="utf-8" />
-        <meta name="color-scheme" content="light dark" />
         <title>Reply with subaddress</title>
+        <link rel="stylesheet" href="style.css" />
         <script type="module" src="options.js"></script>
     </head>
     <body>
@@ -14,5 +14,22 @@
         <p data-i18n="separatorsExample"></p>
         <p data-i18n="separatorsOrder"></p>
         <p data-i18n="separatorsDot"></p>
+        <p>
+            <input id="use-contacts" type="checkbox" />
+            <label for="use-contacts" data-i18n="useContactsLabel"></label>
+        </p>
+        <p data-i18n="useContactsHint"></p>
+        <div id="saved-contacts" hidden>
+            <p id="saved-count"></p>
+            <button id="remove-all" data-i18n="removeFromAllContacts"></button>
+            <div id="confirmation" hidden>
+                <p data-i18n="confirmRemoval"></p>
+                <div class="row">
+                    <button id="confirm-removal" class="primary" data-i18n="removeFromContact"></button>
+                    <button id="cancel-removal" data-i18n="cancel"></button>
+                </div>
+            </div>
+            <p id="failed-count" hidden></p>
+        </div>
     </body>
 </html>
