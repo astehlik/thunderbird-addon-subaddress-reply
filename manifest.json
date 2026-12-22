@@ -12,9 +12,9 @@
         }
     },
     "icons": {
-        "16": "images/internet-16px.png",
-        "32": "images/internet-32px.png",
-        "64": "images/internet.png"
+        "16": "images/icon.svg",
+        "32": "images/icon.svg",
+        "64": "images/icon.svg"
     },
     "background": {
         "scripts": ["background.js"],
@@ -23,7 +23,7 @@
     "compose_action": {
         "default_label": "__MSG_suggestButton__",
         "default_title": "__MSG_suggestTooltip__",
-        "default_icon": "images/suggest.svg",
+        "default_icon": "images/icon.svg",
         "default_popup": "popup.html"
     },
     "options_ui": {
