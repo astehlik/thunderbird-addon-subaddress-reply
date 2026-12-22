@@ -1,13 +1,13 @@
 # Subaddress Reply
 
-This Thunderbird Add-on handles replying to a messages that were sent to a
-[subaddess](https://en.wikipedia.org/wiki/Email_address#Subaddressing).
+This Thunderbird Add-on handles replying to messages that were sent to a
+[subaddress](https://en.wikipedia.org/wiki/Email_address#Sub-addressing).
 
 It requires Thunderbird 128 or newer.
 
 An example:
 
-1. You primary mail address is tim@mymail.tld
+1. Your primary mail address is tim@mymail.tld
 2. You receive a mail to the subaddress tim+mailinglists@mymail.tld
 3. When you reply to this mail the sender is set to tim+mailinglists@mymail.tld by this Add-on
 
@@ -36,16 +36,16 @@ In Thunderbird open the Add-ons Manager, click the gear icon and choose "Install
 
 Mail software like [Postfix](https://www.postfix.org/postconf.5.html#recipient_delimiter)
 or [qmail](http://cr.yp.to/qmail.html) or providers like
-[Gmail](https://support.google.com/a/users/answer/9308648?hl=en) allow the usage of so called subaddresses.
+[Gmail](https://support.google.com/a/users/answer/9308648?hl=en) allow the usage of so-called subaddresses.
 
-This means you can add suffixes to your primary mail address and get an unlimited amount of mail addresses.
+This means you can add suffixes to your primary mail address and get an unlimited number of mail addresses.
 
 Postfix or Gmail use `+` as a separator by default, qmail uses `-`.
 
-This means when your primary address is tim@mymail.tld you will also receive mails that are send
+This means when your primary address is tim@mymail.tld you will also receive mails that are sent
 to tim+mailinglists@mymail.tld or tim+shopping@mymail.tld.
 
-This allows you to filter emails depending on the recipient to which they are sent. I also allows you to
+This allows you to filter emails depending on the recipient to which they are sent. It also allows you to
 track if a company is giving your email address to third parties when you embed the company's name
 in your mail address e.g. tim+a-company@mymail.tld
 
