@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import time
 
+CLIENT = pathlib.Path(__file__).with_name("client.js").read_text()
 BINARY = "/opt/thunderbird/thunderbird"
 PORT = 2828
 
@@ -68,14 +69,13 @@ class Thunderbird:
         return result
 
     def install_addon(self, path):
-        addon_id = self.send("Addon:Install", {"path": path, "temporary": True})["value"]
-        started = self.run("(id) => WebExtensionPolicy.getByID(id) !== null", addon_id)
-        if not started:
-            raise RuntimeError(f"Add-on {addon_id} did not start")
+        self.send("Addon:Install", {"path": path, "temporary": True})
+        if not self.call("isAddonRunning"):
+            raise RuntimeError("The add-on did not start")
 
-    def run(self, script, *args):
-        """Calls a JavaScript function with chrome privileges in the main window and waits for its result."""
-        body = f"return ({script})(...arguments);"
+    def call(self, function, *args):
+        """Calls a function from client.js and waits for its result."""
+        body = f"{CLIENT}\nreturn {function}(...arguments);"
         return self.send("WebDriver:ExecuteScript", {"script": body, "args": list(args), "sandbox": "system"})["value"]
 
     def log(self):
