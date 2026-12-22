@@ -18,5 +18,8 @@
     "background": {
         "page": "background.html"
     },
-    "permissions": ["compose", "messagesRead"]
+    "options_ui": {
+        "page": "options.html"
+    },
+    "permissions": ["compose", "messagesRead", "storage"]
 }

@@ -1,3 +1,5 @@
+import { loadSeparators } from "./settings.js";
+
 function buildNewFrom(address, name) {
     if (!name) {
         return address;
@@ -38,32 +40,30 @@ async function extractRecipientMailAddresses(message) {
     return allMailAddresses;
 }
 
-function detectSubaddress(identityMail, relatedRecipients) {
+function detectSubaddress(identityMail, relatedRecipients, separators) {
     const identitySeparatorIndex = identityMail.lastIndexOf("@");
     if (identitySeparatorIndex < 1) {
         return undefined;
     }
 
     const identityLocal = identityMail.slice(0, identitySeparatorIndex).toLowerCase();
-    const identityDomain = identityMail.slice(identitySeparatorIndex + 1).toLowerCase();
+    const identityDomain = identityMail.slice(identitySeparatorIndex).toLowerCase();
 
-    return relatedRecipients.find((possibleSubaddress) => {
-        const candidateSeparatorIndex = possibleSubaddress.lastIndexOf("@");
-        if (candidateSeparatorIndex < 1) {
-            return false;
-        }
-
-        const candidateLocal = possibleSubaddress.slice(0, candidateSeparatorIndex).toLowerCase();
-        const candidateDomain = possibleSubaddress.slice(candidateSeparatorIndex + 1).toLowerCase();
-        if (candidateDomain !== identityDomain) {
-            return false;
-        }
-
-        return ["+", "-"].some((delimiter) => {
-            const prefix = identityLocal + delimiter;
-            return candidateLocal.startsWith(prefix) && candidateLocal.length > prefix.length;
+    for (const separator of separators) {
+        const prefix = identityLocal + separator;
+        const subaddress = relatedRecipients.find((recipient) => {
+            const candidate = recipient.toLowerCase();
+            return (
+                candidate.startsWith(prefix) &&
+                candidate.endsWith(identityDomain) &&
+                candidate.length > prefix.length + identityDomain.length
+            );
         });
-    });
+        if (subaddress) {
+            return subaddress;
+        }
+    }
+    return undefined;
 }
 
 async function handleTabCreation(tab) {
@@ -97,7 +97,7 @@ async function handleTabCreation(tab) {
         return;
     }
 
-    const matchingSubaddress = detectSubaddress(originalFrom.address, relatedRecipients);
+    const matchingSubaddress = detectSubaddress(originalFrom.address, relatedRecipients, await loadSeparators());
     if (!matchingSubaddress) {
         return;
     }

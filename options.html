@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="color-scheme" content="light dark" />
+        <title>Reply with subaddress</title>
+        <script type="module" src="options.js"></script>
+    </head>
+    <body>
+        <p>
+            <label for="separators">Separators:</label>
+            <input
+                id="separators"
+                size="6"
+                required
+                pattern="[^\sA-Za-z0-9@]+"
+                title="Only special characters without spaces, for example +-"
+            />
+        </p>
+        <p>Characters between your address and the suffix, for example the + in tim+shopping@mymail.tld.</p>
+        <p>The order matters: if several addresses match, the first separator wins.</p>
+        <p>Only add a dot if addresses like tim.miller@mymail.tld do not belong to someone else.</p>
+    </body>
+</html>

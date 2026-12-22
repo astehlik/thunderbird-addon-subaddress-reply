@@ -5,17 +5,23 @@ export default [
     { ignores: ["work/"] },
     js.configs.recommended,
     {
-        files: ["background.js"],
+        files: ["*.js"],
         languageOptions: {
             sourceType: "module",
             globals: { ...globals.browser, browser: "readonly", messenger: "readonly" },
         },
     },
     {
-        files: ["tests/reply.js"],
+        files: ["tests/*.js"],
         languageOptions: {
             sourceType: "script",
-            globals: { ChromeUtils: "readonly", Ci: "readonly", Services: "readonly", window: "readonly" },
+            globals: {
+                ChromeUtils: "readonly",
+                Ci: "readonly",
+                Services: "readonly",
+                WebExtensionPolicy: "readonly",
+                window: "readonly",
+            },
         },
     },
 ];
