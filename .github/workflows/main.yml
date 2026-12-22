@@ -62,6 +62,8 @@ jobs:
     needs: [version, release]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Its secrets are only available on main.
+    environment: atn
     env:
       ATN_API_KEY: ${{ secrets.ATN_API_KEY }}
       ATN_API_SECRET: ${{ secrets.ATN_API_SECRET }}

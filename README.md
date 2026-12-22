@@ -87,5 +87,5 @@ creates the tag and a GitHub release with the `.xpi` file and uploads the same f
 Required repository settings:
 
 - Actions > General: "Allow GitHub Actions to create and approve pull requests"
-- Secrets `ATN_API_KEY` and `ATN_API_SECRET` with the
+- Environment `atn`, limited to the branch `main`, with the secrets `ATN_API_KEY` and `ATN_API_SECRET` for the
   [API credentials](https://addons.thunderbird.net/developers/addon/api/key/). Without them the upload is skipped.
