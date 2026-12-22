@@ -31,6 +31,13 @@ This allows you to filter emails depending on the recipient to which they are se
 track if a company is giving your email address to third parties when you embed the company's name
 in your mail address e.g. tim+a-company@mymail.tld
 
+## Known limitations
+
+When you send a message from one of your own accounts to a subaddress of another one and reply to it, the sender and the
+recipient are the wrong way round. Thunderbird does not recognize the subaddress as yours and treats the reply as a
+follow-up to your own message. The Add-on does not change this. Replies to messages from other people are not affected,
+so use an address that is not set up in Thunderbird to test the Add-on.
+
 ## Permissions
 
 These permissions are required by the Add-on for these reasons:
@@ -86,6 +93,9 @@ npm run format
 After each push to `main` the "Main" workflow checks if the version in `manifest.json` already has a tag. If not, it
 creates the tag and a GitHub release with the `.xpi` file and uploads the same file to
 [addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/reply-with-subaddress/).
+
+The text of the GitHub release consists of the subjects of all commits that changed files of the Add-on. The upload to
+addons.thunderbird.net cannot set release notes, copy them from the summary of the workflow run to the new version there.
 
 Required repository settings:
 
