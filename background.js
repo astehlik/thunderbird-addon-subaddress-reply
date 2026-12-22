@@ -11,25 +11,25 @@ function buildNewFrom(address, name) {
     return name + " <" + address + ">";
 }
 
-async function extractAddressPartsFromHeader(header) {
-    const addresses = await emailAddresses.parseAddressList(header);
-    if (!addresses.length) {
+function extractAddressPartsFromHeader(header) {
+    const addresses = emailAddresses.parseAddressList(header);
+    if (!addresses || !addresses.length) {
         return null;
     }
     return addresses[0];
 }
 
-async function extractRecipientMailAddresses(message) {
+function extractRecipientMailAddresses(message) {
     const allRecipients = [
         ...message.recipients,
         ...message.ccList,
         ...message.bccList
     ];
-    const allMailAddresses = []
+    const allMailAddresses = [];
     for (let recipient of allRecipients) {
-        const addressParts = await extractAddressPartsFromHeader(recipient);
+        const addressParts = extractAddressPartsFromHeader(recipient);
         if (!addressParts || !addressParts.address) {
-            return;
+            continue;
         }
         allMailAddresses.push(addressParts.address);
     }
@@ -61,7 +61,7 @@ async function handleTabCreation(tab) {
         return;
     }
 
-    const originalFrom = await extractAddressPartsFromHeader(composeDetails.from);
+    const originalFrom = extractAddressPartsFromHeader(composeDetails.from);
     if (!originalFrom || !originalFrom.address) {
         return;
     }
@@ -71,7 +71,7 @@ async function handleTabCreation(tab) {
         return;
     }
 
-    const relatedRecipients = await extractRecipientMailAddresses(relatedMessage);
+    const relatedRecipients = extractRecipientMailAddresses(relatedMessage);
 
     // If message was sent to original mail address we do not need to look for subaddresses.
     if (relatedRecipients.includes(originalFrom.address)) {
@@ -84,7 +84,9 @@ async function handleTabCreation(tab) {
     }
 
     const newFrom = buildNewFrom(matchingSubaddress, originalFrom.name);
-    messenger.compose.setComposeDetails(tab.id, {from: newFrom});
+    await messenger.compose.setComposeDetails(tab.id, {from: newFrom});
 }
 
-browser.tabs.onCreated.addListener(handleTabCreation);
+browser.tabs.onCreated.addListener((tab) => {
+    handleTabCreation(tab).catch(console.error);
+});
