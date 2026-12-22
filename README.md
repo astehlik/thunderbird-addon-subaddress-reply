@@ -45,3 +45,16 @@ If it is a reply we set the From-Address to the subaddress if required.
 
 We fetch the message that the user replies to. The message is needed to get its recipients to check if it
 was sent to a subaddress.
+
+## Tests
+
+The tests reply to messages in a real, headless Thunderbird inside a Docker container and check the sender
+of the resulting message. The container has no network access, so no mail can be sent.
+
+```
+tests/run.sh                    # current Thunderbird ESR
+tests/run.sh release 128.0esr   # current release and a specific version
+ADDON=../other tests/run.sh     # another checkout or a built .xpi file
+```
+
+The first run for each version downloads that Thunderbird release and builds an image.
