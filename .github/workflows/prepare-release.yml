@@ -1,0 +1,42 @@
+name: Prepare release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: New version, e.g. 1.2.3
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: scripts/set-version.sh "$VERSION"
+      - name: Create pull request
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --create "release/v$VERSION"
+          git commit --message "Raise version to $VERSION" manifest.json
+          gh auth setup-git
+          git push origin "release/v$VERSION"
+          gh pr create --base main --head "release/v$VERSION" --title "Release $VERSION" \
+            --body "Merging this pull request releases version $VERSION on GitHub and addons.thunderbird.net."
+      # Pull requests created with GITHUB_TOKEN do not trigger workflows, except through workflow_dispatch.
+      - name: Start CI for the pull request
+        run: gh workflow run ci.yml --ref "release/v$VERSION"

@@ -1,0 +1,81 @@
+name: Main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  ci:
+    uses: $/.github/workflows/ci.yml
+
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      unreleased: ${{ steps.version.outputs.unreleased }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check if the version in manifest.json has a tag
+        id: version
+        run: |
+          tag="v$(jq -r .version manifest.json)"
+          status=0
+          git ls-remote --exit-code origin "refs/tags/$tag" || status=$?
+          case "$status" in
+            0) unreleased=false ;;
+            2) unreleased=true ;;
+            *) exit "$status" ;;
+          esac
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "unreleased=$unreleased" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: [ci, version]
+    if: needs.version.outputs.unreleased == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create tag and release with .xpi file
+        run: |
+          addon="$(scripts/build.sh)"
+          gh release create "$TAG" "$addon" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+
+  atn:
+    name: Upload to addons.thunderbird.net
+    needs: [version, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ATN_API_KEY: ${{ secrets.ATN_API_KEY }}
+      ATN_API_SECRET: ${{ secrets.ATN_API_SECRET }}
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Upload the .xpi file of the release
+        run: |
+          if [ -z "$ATN_API_KEY" ] || [ -z "$ATN_API_SECRET" ]; then
+            echo "::warning::ATN_API_KEY or ATN_API_SECRET is not set, upload $TAG manually"
+            exit 0
+          fi
+          gh release download "$TAG" --pattern "*.xpi" --dir dist
+          python3 scripts/upload_atn.py dist/*.xpi

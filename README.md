@@ -9,6 +9,11 @@ An example:
 2. You receive a mail to the subaddress tim+mailinglists@mymail.tld
 3. When you reply to this mail the sender is set to tim+mailinglists@mymail.tld by this Add-on
 
+## Installation
+
+Download the `.xpi` file from the [latest release](https://github.com/astehlik/thunderbird-addon-subaddress-reply/releases/latest).
+In Thunderbird open the Add-ons Manager, click the gear icon and choose "Install Add-on From File…".
+
 ## What is a subaddress?
 
 Mail software like [Postfix](https://www.postfix.org/postconf.5.html#recipient_delimiter)
@@ -68,3 +73,19 @@ npm ci
 npm run lint
 npm run format
 ```
+
+## Release
+
+1. Run the "Prepare release" workflow on GitHub and enter the new version. It creates a pull request that raises the
+   version in `manifest.json`.
+2. Merge the pull request.
+
+After each push to `main` the "Main" workflow checks if the version in `manifest.json` already has a tag. If not, it
+creates the tag and a GitHub release with the `.xpi` file and uploads the same file to
+[addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/reply-with-subaddress/).
+
+Required repository settings:
+
+- Actions > General: "Allow GitHub Actions to create and approve pull requests"
+- Secrets `ATN_API_KEY` and `ATN_API_SECRET` with the
+  [API credentials](https://addons.thunderbird.net/developers/addon/api/key/). Without them the upload is skipped.
