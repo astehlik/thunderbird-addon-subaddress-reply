@@ -16,5 +16,20 @@
     },
     "separatorsDot": {
         "message": "Einen Punkt nur ergänzen, wenn Adressen wie tim.miller@mymail.tld nicht jemand anderem gehören."
+    },
+    "suggestButton": {
+        "message": "Subadresse"
+    },
+    "suggestTooltip": {
+        "message": "Subadresse als Absender vorschlagen"
+    },
+    "senderLabel": {
+        "message": "Absender:"
+    },
+    "useSender": {
+        "message": "Verwenden"
+    },
+    "recipientMissing": {
+        "message": "Zuerst einen Empfänger unter „An“ eintragen."
     }
 }

@@ -30,6 +30,9 @@ jobs:
           - name: ESLint
             npm: true
             run: npx eslint --max-warnings 0 .
+          - name: Add-on linter
+            npm: true
+            run: npm run lint:addon
           - name: Ruff check
             run: pipx run "ruff==$RUFF_VERSION" check .
           - name: Ruff format

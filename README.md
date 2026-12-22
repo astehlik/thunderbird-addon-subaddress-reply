@@ -11,6 +11,11 @@ An example:
 2. You receive a mail to the subaddress tim+mailinglists@mymail.tld
 3. When you reply to this mail the sender is set to tim+mailinglists@mymail.tld by this Add-on
 
+For new messages, enter a recipient and click "Subaddress" in the toolbar of the compose window. For info@a-company.tld the
+Add-on suggests tim+a-company@mymail.tld as the sender. You can change the suggestion before you use it.
+
+To move the button next to "Send", right-click the toolbar, choose "Customize…" and drag it there.
+
 ## Installation
 
 Download the `.xpi` file from the [latest release](https://github.com/astehlik/thunderbird-addon-subaddress-reply/releases/latest).
@@ -37,7 +42,8 @@ in your mail address e.g. tim+a-company@mymail.tld
 
 You can change the separators in the settings of the Add-on. The default is `+-`.
 
-The order matters: if several addresses match, the first separator wins. With `+-` that is tim+shopping@mymail.tld rather than
+The order matters: if several addresses match, the first separator wins. It is also used for
+suggestions. With `+-` that is tim+shopping@mymail.tld rather than
 tim-shopping@mymail.tld.
 
 To use addresses like tim.shopping@mymail.tld, add a dot at the end: `+-.`. Only do this if addresses like
@@ -59,6 +65,8 @@ These permissions are required by the Add-on for these reasons:
 We fetch the Compose details to check if the created message is a reply to a message sent to a subaddress.
 
 If it is a reply we set the From-Address to the subaddress if required.
+
+For suggestions we read the first recipient and set the From-Address when you click "Use".
 
 ### `messagesRead`
 
@@ -92,8 +100,12 @@ download the `.xpi` file under "Artifacts" (requires a GitHub login).
 ```
 npm ci
 npm run lint
+npm run lint:addon
 npm run format
 ```
+
+`lint:addon` checks the built `.xpi` file with Mozilla's linter. It is made for Firefox, so it warns about permissions that only
+exist in Thunderbird. Only errors make the check fail.
 
 ## Translations
 

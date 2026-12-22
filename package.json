@@ -1,12 +1,15 @@
 {
     "private": true,
+    "license": "MPL-2.0",
     "scripts": {
         "format": "prettier --write .",
         "lint": "prettier --check . && eslint --max-warnings 0 .",
+        "lint:addon": "addons-linter \"$(scripts/build.sh)\"",
         "test": "tests/run.sh"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "addons-linter": "^10.18.0",
         "eslint": "^10.17.0",
         "globals": "^17.15.1",
         "prettier": "^3.10.3"
