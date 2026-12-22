@@ -2,10 +2,8 @@ function buildNewFrom(address, name) {
     if (!name) {
         return address;
     }
-    const needsQuoting = /[()<>\[\]:;@\\,."]/.test(name) || /^\s|\s$/.test(name);
-    const displayName = needsQuoting
-        ? '"' + name.replace(/([\\"])/g, '\\$1') + '"'
-        : name;
+    const needsQuoting = /[()<>[\]:;@\\,."]/.test(name) || /^\s|\s$/.test(name);
+    const displayName = needsQuoting ? '"' + name.replace(/([\\"])/g, "\\$1") + '"' : name;
     return displayName + " <" + address + ">";
 }
 
@@ -18,11 +16,7 @@ function extractAddressPartsFromHeader(header) {
 }
 
 function extractRecipientMailAddresses(message) {
-    const allRecipients = [
-        ...message.recipients,
-        ...message.ccList,
-        ...message.bccList
-    ];
+    const allRecipients = [...message.recipients, ...message.ccList, ...message.bccList];
     const allMailAddresses = [];
     for (let recipient of allRecipients) {
         const addressParts = extractAddressPartsFromHeader(recipient);
@@ -34,9 +28,8 @@ function extractRecipientMailAddresses(message) {
     return allMailAddresses;
 }
 
-
 function detectSubaddress(identityMail, relatedRecipients) {
-    const identitySeparatorIndex = identityMail.lastIndexOf('@');
+    const identitySeparatorIndex = identityMail.lastIndexOf("@");
     if (identitySeparatorIndex < 1) {
         return undefined;
     }
@@ -45,7 +38,7 @@ function detectSubaddress(identityMail, relatedRecipients) {
     const identityDomain = identityMail.slice(identitySeparatorIndex + 1).toLowerCase();
 
     return relatedRecipients.find((possibleSubaddress) => {
-        const candidateSeparatorIndex = possibleSubaddress.lastIndexOf('@');
+        const candidateSeparatorIndex = possibleSubaddress.lastIndexOf("@");
         if (candidateSeparatorIndex < 1) {
             return false;
         }
@@ -56,7 +49,7 @@ function detectSubaddress(identityMail, relatedRecipients) {
             return false;
         }
 
-        return ['+', '-'].some((delimiter) => {
+        return ["+", "-"].some((delimiter) => {
             const prefix = identityLocal + delimiter;
             return candidateLocal.startsWith(prefix) && candidateLocal.length > prefix.length;
         });
@@ -64,7 +57,7 @@ function detectSubaddress(identityMail, relatedRecipients) {
 }
 
 async function handleTabCreation(tab) {
-    if (tab.type !== 'messageCompose') {
+    if (tab.type !== "messageCompose") {
         return;
     }
 
@@ -90,7 +83,7 @@ async function handleTabCreation(tab) {
 
     // If message was sent to original mail address we do not need to look for subaddresses.
     const originalAddress = originalFrom.address.toLowerCase();
-    if (relatedRecipients.some(address => address.toLowerCase() === originalAddress)) {
+    if (relatedRecipients.some((address) => address.toLowerCase() === originalAddress)) {
         return;
     }
 
@@ -100,7 +93,7 @@ async function handleTabCreation(tab) {
     }
 
     const newFrom = buildNewFrom(matchingSubaddress, originalFrom.name);
-    await messenger.compose.setComposeDetails(tab.id, {from: newFrom});
+    await messenger.compose.setComposeDetails(tab.id, { from: newFrom });
 }
 
 browser.tabs.onCreated.addListener((tab) => {

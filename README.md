@@ -11,7 +11,7 @@ An example:
 
 ## What is a subaddress?
 
-Mail software like [Postfix](https://www.postfix.org/postconf.5.html#recipient_delimiter) 
+Mail software like [Postfix](https://www.postfix.org/postconf.5.html#recipient_delimiter)
 or [qmail](http://cr.yp.to/qmail.html) or providers like
 [Gmail](https://support.google.com/a/users/answer/9308648?hl=en) allow the usage of so called subaddresses.
 

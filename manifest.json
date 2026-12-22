@@ -16,14 +16,7 @@
         "16": "images/internet-16px.png"
     },
     "background": {
-        "scripts": [
-            "lib/email-addresses.js",
-            "background.js"
-        ]
+        "scripts": ["lib/email-addresses.js", "background.js"]
     },
-    "permissions": [
-        "tabs",
-        "compose",
-        "messagesRead"
-    ]
+    "permissions": ["tabs", "compose", "messagesRead"]
 }
