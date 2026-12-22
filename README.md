@@ -58,3 +58,13 @@ ADDON=../other tests/run.sh     # another checkout or a built .xpi file
 ```
 
 The first run for each version downloads that Thunderbird release and builds an image.
+
+The "CI" workflow also runs every week to find problems with new Thunderbird versions.
+
+## Linting
+
+```
+npm ci
+npm run lint
+npm run format
+```

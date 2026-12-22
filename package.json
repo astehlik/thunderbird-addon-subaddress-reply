@@ -1,0 +1,14 @@
+{
+    "private": true,
+    "scripts": {
+        "format": "prettier --write .",
+        "lint": "prettier --check . && eslint --max-warnings 0 .",
+        "test": "tests/run.sh"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.17.0",
+        "globals": "^17.15.1",
+        "prettier": "^3.10.3"
+    }
+}
