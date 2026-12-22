@@ -1,0 +1,10 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:best-practices",
+        "customManagers:githubActionsVersions",
+        "group:allNonMajor",
+        "schedule:weekly"
+    ],
+    "ignorePaths": ["**/node_modules/**", "lib/**"]
+}
