@@ -1,0 +1,20 @@
+{
+    "description": {
+        "message": "Antwortet von der Subadresse, an die eine Nachricht gesendet wurde"
+    },
+    "separatorsLabel": {
+        "message": "Trennzeichen:"
+    },
+    "separatorsHint": {
+        "message": "Nur Sonderzeichen ohne Leerzeichen, zum Beispiel +-"
+    },
+    "separatorsExample": {
+        "message": "Zeichen zwischen Adresse und Zusatz, zum Beispiel das + in tim+shopping@mymail.tld."
+    },
+    "separatorsOrder": {
+        "message": "Die Reihenfolge zählt: Passen mehrere Adressen, gilt das erste Trennzeichen."
+    },
+    "separatorsDot": {
+        "message": "Einen Punkt nur ergänzen, wenn Adressen wie tim.miller@mymail.tld nicht jemand anderem gehören."
+    }
+}

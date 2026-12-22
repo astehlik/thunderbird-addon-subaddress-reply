@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html>
     <head>
         <meta charset="utf-8" />
         <meta name="color-scheme" content="light dark" />
@@ -8,17 +8,11 @@
     </head>
     <body>
         <p>
-            <label for="separators">Separators:</label>
-            <input
-                id="separators"
-                size="6"
-                required
-                pattern="[^\sA-Za-z0-9@]+"
-                title="Only special characters without spaces, for example +-"
-            />
+            <label for="separators" data-i18n="separatorsLabel"></label>
+            <input id="separators" size="6" required pattern="[^\sA-Za-z0-9@]+" />
         </p>
-        <p>Characters between your address and the suffix, for example the + in tim+shopping@mymail.tld.</p>
-        <p>The order matters: if several addresses match, the first separator wins.</p>
-        <p>Only add a dot if addresses like tim.miller@mymail.tld do not belong to someone else.</p>
+        <p data-i18n="separatorsExample"></p>
+        <p data-i18n="separatorsOrder"></p>
+        <p data-i18n="separatorsDot"></p>
     </body>
 </html>

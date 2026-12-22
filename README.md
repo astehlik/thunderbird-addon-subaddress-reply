@@ -95,6 +95,10 @@ npm run lint
 npm run format
 ```
 
+## Translations
+
+The texts are in `_locales/<language>/messages.json`. To add a language, copy the `en` folder and translate the messages.
+
 ## Release
 
 1. Run the "Prepare release" workflow on GitHub and enter the new version. It creates a pull request that raises the
