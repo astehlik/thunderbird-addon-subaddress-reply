@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        thunderbird: ["91.13.1", "128.0esr", "esr", "release"]
+        thunderbird: ["128.0esr", "esr", "release"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

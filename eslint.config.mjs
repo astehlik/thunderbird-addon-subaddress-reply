@@ -2,13 +2,13 @@ import js from "@eslint/js";
 import globals from "globals";
 
 export default [
-    { ignores: ["lib/", "work/"] },
+    { ignores: ["work/"] },
     js.configs.recommended,
     {
         files: ["background.js"],
         languageOptions: {
-            sourceType: "script",
-            globals: { ...globals.browser, browser: "readonly", emailAddresses: "readonly", messenger: "readonly" },
+            sourceType: "module",
+            globals: { ...globals.browser, browser: "readonly", messenger: "readonly" },
         },
     },
     {
