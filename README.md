@@ -100,8 +100,12 @@ download the `.xpi` file under "Artifacts" (requires a GitHub login).
 ```
 npm ci
 npm run lint
+npm run lint:addon
 npm run format
 ```
+
+`lint:addon` checks the built `.xpi` file with Mozilla's linter. It is made for Firefox, so it warns about permissions that only
+exist in Thunderbird. Only errors make the check fail.
 
 ## Translations
 
