@@ -94,6 +94,9 @@ After each push to `main` the "Main" workflow checks if the version in `manifest
 creates the tag and a GitHub release with the `.xpi` file and uploads the same file to
 [addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/reply-with-subaddress/).
 
+The text of the GitHub release consists of the subjects of all commits that changed files of the Add-on. The upload to
+addons.thunderbird.net cannot set release notes, copy them from the summary of the workflow run to the new version there.
+
 Required repository settings:
 
 - Actions > General: "Allow GitHub Actions to create and approve pull requests"
