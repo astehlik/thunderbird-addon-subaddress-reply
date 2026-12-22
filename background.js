@@ -8,7 +8,12 @@ function buildNewFrom(address, name) {
 }
 
 function extractAddressPartsFromHeader(header) {
-    const addresses = emailAddresses.parseAddressList(header);
+    // Thunderbird 115 and older provide display names without the quotes that "@" and "," require.
+    const addresses = emailAddresses.parseAddressList({
+        input: header,
+        atInDisplayName: true,
+        commaInDisplayName: true,
+    });
     if (!addresses || !addresses.length) {
         return null;
     }

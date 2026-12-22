@@ -94,7 +94,18 @@ class ReplyTest(unittest.TestCase):
             self.reply("To: not an address", "Cc: tim+list@mymail.tld"),
         )
 
-    @known_failure_up_to(115)
+    def test_uses_subaddress_with_email_address_as_name(self):
+        self.assertEqual(
+            "Tim <tim+list@mymail.tld>",
+            self.reply('To: "tim+list@mymail.tld" <tim+list@mymail.tld>'),
+        )
+
+    def test_uses_subaddress_with_comma_in_name(self):
+        self.assertEqual(
+            "Tim <tim+list@mymail.tld>",
+            self.reply('To: "Doe, Tim" <tim+list@mymail.tld>'),
+        )
+
     def test_quotes_name_with_comma(self):
         self.assertEqual(
             '"Doe, Tim" <tim+list@mymail.tld>',
