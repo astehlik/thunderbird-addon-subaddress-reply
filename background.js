@@ -12,24 +12,34 @@ function buildNewFrom(address, name) {
 }
 
 async function extractAddressPartsFromHeader(header) {
-    const addresses = await emailAddresses.parseAddressList(header);
-    if (!addresses.length) {
+    if (typeof header !== "string") {
         return null;
     }
-    return addresses[0];
+    const addresses = await messenger.messengerUtilities.parseMailboxString(header);
+    if (!addresses || !addresses.length) {
+        return null;
+    }
+    const addressParts = addresses.find((part) => part.email);
+    if (!addressParts) {
+        return null;
+    }
+    return {
+        name: addressParts.name,
+        address: addressParts.email
+    };
 }
 
 async function extractRecipientMailAddresses(message) {
     const allRecipients = [
-        ...message.recipients,
-        ...message.ccList,
-        ...message.bccList
+        ...(message.recipients || []),
+        ...(message.ccList || []),
+        ...(message.bccList || [])
     ];
     const allMailAddresses = []
-    for (let recipient of allRecipients) {
+    for (const recipient of allRecipients) {
         const addressParts = await extractAddressPartsFromHeader(recipient);
         if (!addressParts || !addressParts.address) {
-            return;
+            continue;
         }
         allMailAddresses.push(addressParts.address);
     }

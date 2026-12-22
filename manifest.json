@@ -7,7 +7,7 @@
     "applications": {
         "gecko": {
             "id": "subaddress-reply@swebhosting.de",
-            "strict_min_version": "91.0"
+            "strict_min_version": "137.0"
         }
     },
     "icons": {
@@ -17,7 +17,6 @@
     },
     "background": {
         "scripts": [
-            "lib/email-addresses.js",
             "background.js"
         ]
     },
