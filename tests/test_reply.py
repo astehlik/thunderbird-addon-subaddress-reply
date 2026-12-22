@@ -5,6 +5,9 @@ import unittest
 from thunderbird import Thunderbird
 
 REPLY_SCRIPT = pathlib.Path(__file__).with_name("reply.js").read_text()
+OPTIONS_SCRIPT = pathlib.Path(__file__).with_name("options.js").read_text()
+
+ADDON_ID = "subaddress-reply@swebhosting.de"
 
 PREFS = {
     "mail.accountmanager.accounts": "account1,account2",
@@ -61,11 +64,41 @@ class ReplyTest(unittest.TestCase):
     def reply(self, *headers, name="Tim", action="ReplyToSender"):
         return self.thunderbird.run(REPLY_SCRIPT, headers, name, action)
 
+    def change_separators(self, separators):
+        return self.thunderbird.run(OPTIONS_SCRIPT, ADDON_ID, separators)
+
+    def use_separators(self, separators):
+        self.addCleanup(self.change_separators, "+-")
+        self.assertEqual(separators, self.change_separators(separators))
+
     def test_uses_plus_subaddress(self):
         self.assertEqual("Tim <tim+list@mymail.tld>", self.reply("To: tim+list@mymail.tld"))
 
     def test_uses_minus_subaddress(self):
         self.assertEqual("Tim <tim-list@mymail.tld>", self.reply("To: tim-list@mymail.tld"))
+
+    def test_ignores_dot_by_default(self):
+        self.assertEqual("Tim <tim@mymail.tld>", self.reply("To: tim.list@mymail.tld"))
+
+    def test_uses_configured_separator(self):
+        self.use_separators("+-.")
+        self.assertEqual("Tim <tim.list@mymail.tld>", self.reply("To: tim.list@mymail.tld"))
+
+    def test_ignores_removed_separator(self):
+        self.use_separators("+")
+        self.assertEqual("Tim <tim@mymail.tld>", self.reply("To: tim-list@mymail.tld"))
+
+    def test_prefers_first_separator(self):
+        self.use_separators("+-.")
+        self.assertEqual(
+            "Tim <tim+list@mymail.tld>",
+            self.reply("To: tim.mueller@mymail.tld", "Cc: tim+list@mymail.tld"),
+        )
+
+    def test_does_not_save_invalid_separators(self):
+        for separators in ("", "a", "+ -", "@"):
+            with self.subTest(separators):
+                self.assertEqual("+-", self.change_separators(separators))
 
     def test_uses_subaddress_from_cc(self):
         self.assertEqual(

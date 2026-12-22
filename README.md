@@ -33,6 +33,16 @@ This allows you to filter emails depending on the recipient to which they are se
 track if a company is giving your email address to third parties when you embed the company's name
 in your mail address e.g. tim+a-company@mymail.tld
 
+## Settings
+
+You can change the separators in the settings of the Add-on. The default is `+-`.
+
+The order matters: if several addresses match, the first separator wins. With `+-` that is tim+shopping@mymail.tld rather than
+tim-shopping@mymail.tld.
+
+To use addresses like tim.shopping@mymail.tld, add a dot at the end: `+-.`. Only do this if addresses like
+tim.miller@mymail.tld do not belong to someone else, otherwise you could reply with their address.
+
 ## Known limitations
 
 When you send a message from one of your own accounts to a subaddress of another one and reply to it, the sender and the
@@ -54,6 +64,10 @@ If it is a reply we set the From-Address to the subaddress if required.
 
 We fetch the message that the user replies to. The message is needed to get its recipients to check if it
 was sent to a subaddress.
+
+### `storage`
+
+We save the separators from the settings.
 
 ## Tests
 
@@ -80,6 +94,10 @@ npm ci
 npm run lint
 npm run format
 ```
+
+## Translations
+
+The texts are in `_locales/<language>/messages.json`. To add a language, copy the `en` folder and translate the messages.
 
 ## Release
 

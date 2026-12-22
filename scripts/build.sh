@@ -10,5 +10,5 @@ target="dist/subaddress-reply-$version.xpi"
 
 mkdir -p dist
 rm -f "$target"
-python3 -m zipfile --create "$target" manifest.json ./*.html ./*.js images
+python3 -m zipfile --create "$target" manifest.json ./*.html ./*.js _locales images
 echo "$target"

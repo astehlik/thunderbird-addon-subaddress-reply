@@ -1,7 +1,8 @@
 {
     "manifest_version": 3,
     "name": "Reply with subaddress",
-    "description": "Sets from address of replies to original recipient",
+    "description": "__MSG_description__",
+    "default_locale": "en",
     "version": "0.2.1",
     "author": "Alexander Stehlik",
     "browser_specific_settings": {
@@ -18,5 +19,8 @@
     "background": {
         "page": "background.html"
     },
-    "permissions": ["compose", "messagesRead"]
+    "options_ui": {
+        "page": "options.html"
+    },
+    "permissions": ["compose", "messagesRead", "storage"]
 }
