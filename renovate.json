@@ -7,5 +7,5 @@
         "schedule:weekly"
     ],
     "dependencyDashboard": { "enabled": false },
-    "ignorePaths": ["**/node_modules/**", "lib/**"]
+    "ignorePaths": ["**/node_modules/**"]
 }

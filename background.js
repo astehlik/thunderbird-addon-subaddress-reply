@@ -7,24 +7,29 @@ function buildNewFrom(address, name) {
     return displayName + " <" + address + ">";
 }
 
-function extractAddressPartsFromHeader(header) {
-    // Thunderbird 115 and older provide display names without the quotes that "@" and "," require.
-    const addresses = emailAddresses.parseAddressList({
-        input: header,
-        atInDisplayName: true,
-        commaInDisplayName: true,
-    });
+async function extractAddressPartsFromHeader(header) {
+    if (typeof header !== "string") {
+        return null;
+    }
+    const addresses = await messenger.messengerUtilities.parseMailboxString(header);
     if (!addresses || !addresses.length) {
         return null;
     }
-    return addresses[0];
+    const addressParts = addresses.find((part) => part.email);
+    if (!addressParts) {
+        return null;
+    }
+    return {
+        name: addressParts.name,
+        address: addressParts.email,
+    };
 }
 
-function extractRecipientMailAddresses(message) {
-    const allRecipients = [...message.recipients, ...message.ccList, ...message.bccList];
+async function extractRecipientMailAddresses(message) {
+    const allRecipients = [...(message.recipients || []), ...(message.ccList || []), ...(message.bccList || [])];
     const allMailAddresses = [];
-    for (let recipient of allRecipients) {
-        const addressParts = extractAddressPartsFromHeader(recipient);
+    for (const recipient of allRecipients) {
+        const addressParts = await extractAddressPartsFromHeader(recipient);
         if (!addressParts || !addressParts.address) {
             continue;
         }
@@ -70,11 +75,11 @@ async function handleTabCreation(tab) {
     if (composeDetails.type !== "reply") {
         return;
     }
-    if (!composeDetails.relatedMessageId) {
+    if (composeDetails.relatedMessageId == null) {
         return;
     }
 
-    const originalFrom = extractAddressPartsFromHeader(composeDetails.from);
+    const originalFrom = await extractAddressPartsFromHeader(composeDetails.from);
     if (!originalFrom || !originalFrom.address) {
         return;
     }
@@ -84,7 +89,7 @@ async function handleTabCreation(tab) {
         return;
     }
 
-    const relatedRecipients = extractRecipientMailAddresses(relatedMessage);
+    const relatedRecipients = await extractRecipientMailAddresses(relatedMessage);
 
     // If message was sent to original mail address we do not need to look for subaddresses.
     const originalAddress = originalFrom.address.toLowerCase();
