@@ -88,7 +88,8 @@ npm run format
 
 1. Run the "Prepare release" workflow on GitHub and enter the new version. It creates a pull request that raises the
    version in `manifest.json`.
-2. Merge the pull request.
+2. Click "Approve workflows to run" in the pull request, GitHub requires this for pull requests created by a workflow.
+3. Merge the pull request when all checks have passed.
 
 After each push to `main` the "Main" workflow checks if the version in `manifest.json` already has a tag. If not, it
 creates the tag and a GitHub release with the `.xpi` file and uploads the same file to
