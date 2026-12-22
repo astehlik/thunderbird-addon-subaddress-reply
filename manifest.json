@@ -17,7 +17,8 @@
         "64": "images/internet.png"
     },
     "background": {
-        "page": "background.html"
+        "scripts": ["background.js"],
+        "type": "module"
     },
     "compose_action": {
         "default_label": "__MSG_suggestButton__",
