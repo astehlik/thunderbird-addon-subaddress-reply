@@ -9,9 +9,14 @@ An example:
 2. You receive a mail to the subaddress tim+mailinglists@mymail.tld
 3. When you reply to this mail the sender is set to tim+mailinglists@mymail.tld by this Add-on
 
+## Installation
+
+Download the `.xpi` file from the [latest release](https://github.com/astehlik/thunderbird-addon-subaddress-reply/releases/latest).
+In Thunderbird open the Add-ons Manager, click the gear icon and choose "Install Add-on From File…".
+
 ## What is a subaddress?
 
-Mail software like [Postfix](https://www.postfix.org/postconf.5.html#recipient_delimiter) 
+Mail software like [Postfix](https://www.postfix.org/postconf.5.html#recipient_delimiter)
 or [qmail](http://cr.yp.to/qmail.html) or providers like
 [Gmail](https://support.google.com/a/users/answer/9308648?hl=en) allow the usage of so called subaddresses.
 
@@ -45,3 +50,45 @@ If it is a reply we set the From-Address to the subaddress if required.
 
 We fetch the message that the user replies to. The message is needed to get its recipients to check if it
 was sent to a subaddress.
+
+## Tests
+
+The tests reply to messages in a real, headless Thunderbird inside a Docker container and check the sender
+of the resulting message. The container has no network access, so no mail can be sent.
+
+```
+tests/run.sh                    # current Thunderbird ESR
+tests/run.sh release 128.0esr   # current release and a specific version
+ADDON=../other tests/run.sh     # another checkout or a built .xpi file
+```
+
+The first run for each version downloads that Thunderbird release and builds an image.
+
+The "CI" workflow also runs every week to find problems with new Thunderbird versions.
+
+To try out a pull request or the current state of `main` in your own Thunderbird, open the workflow run on GitHub and
+download the `.xpi` file under "Artifacts" (requires a GitHub login).
+
+## Linting
+
+```
+npm ci
+npm run lint
+npm run format
+```
+
+## Release
+
+1. Run the "Prepare release" workflow on GitHub and enter the new version. It creates a pull request that raises the
+   version in `manifest.json`.
+2. Merge the pull request.
+
+After each push to `main` the "Main" workflow checks if the version in `manifest.json` already has a tag. If not, it
+creates the tag and a GitHub release with the `.xpi` file and uploads the same file to
+[addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/reply-with-subaddress/).
+
+Required repository settings:
+
+- Actions > General: "Allow GitHub Actions to create and approve pull requests"
+- Environment `atn`, limited to the branch `main`, with the secrets `ATN_API_KEY` and `ATN_API_SECRET` for the
+  [API credentials](https://addons.thunderbird.net/developers/addon/api/key/). Without them the upload is skipped.

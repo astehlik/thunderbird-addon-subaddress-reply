@@ -1,0 +1,5 @@
+line-length = 120
+extend-exclude = ["work"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
