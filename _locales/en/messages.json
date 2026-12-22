@@ -16,5 +16,20 @@
     },
     "separatorsDot": {
         "message": "Only add a dot if addresses like tim.miller@mymail.tld do not belong to someone else."
+    },
+    "suggestButton": {
+        "message": "Subaddress"
+    },
+    "suggestTooltip": {
+        "message": "Suggest a subaddress as sender"
+    },
+    "senderLabel": {
+        "message": "Sender:"
+    },
+    "useSender": {
+        "message": "Use"
+    },
+    "recipientMissing": {
+        "message": "Enter a recipient in \"To\" first."
     }
 }

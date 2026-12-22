@@ -12,12 +12,18 @@
         }
     },
     "icons": {
-        "64": "images/internet.png",
+        "16": "images/internet-16px.png",
         "32": "images/internet-32px.png",
-        "16": "images/internet-16px.png"
+        "64": "images/internet.png"
     },
     "background": {
         "page": "background.html"
+    },
+    "compose_action": {
+        "default_label": "__MSG_suggestButton__",
+        "default_title": "__MSG_suggestTooltip__",
+        "default_icon": "images/suggest.svg",
+        "default_popup": "popup.html"
     },
     "options_ui": {
         "page": "options.html"

@@ -1,31 +1,6 @@
+import { extractAddressPartsFromHeader } from "./addresses.js";
+import { useSubaddress } from "./sender.js";
 import { loadSeparators } from "./settings.js";
-
-function buildNewFrom(address, name) {
-    if (!name) {
-        return address;
-    }
-    const needsQuoting = /[()<>[\]:;@\\,."]/.test(name) || /^\s|\s$/.test(name);
-    const displayName = needsQuoting ? '"' + name.replace(/([\\"])/g, "\\$1") + '"' : name;
-    return displayName + " <" + address + ">";
-}
-
-async function extractAddressPartsFromHeader(header) {
-    if (typeof header !== "string") {
-        return null;
-    }
-    const addresses = await messenger.messengerUtilities.parseMailboxString(header);
-    if (!addresses || !addresses.length) {
-        return null;
-    }
-    const addressParts = addresses.find((part) => part.email);
-    if (!addressParts) {
-        return null;
-    }
-    return {
-        name: addressParts.name,
-        address: addressParts.email,
-    };
-}
 
 async function extractRecipientMailAddresses(message) {
     const allRecipients = [...(message.recipients || []), ...(message.ccList || []), ...(message.bccList || [])];
@@ -102,8 +77,8 @@ async function handleTabCreation(tab) {
         return;
     }
 
-    const newFrom = buildNewFrom(matchingSubaddress, originalFrom.name);
-    await messenger.compose.setComposeDetails(tab.id, { from: newFrom });
+    const sender = { name: originalFrom.name, primaryAddress: originalFrom.address };
+    await useSubaddress(tab.id, sender, matchingSubaddress);
 }
 
 browser.tabs.onCreated.addListener((tab) => {

@@ -6,6 +6,7 @@ from thunderbird import Thunderbird
 
 REPLY_SCRIPT = pathlib.Path(__file__).with_name("reply.js").read_text()
 OPTIONS_SCRIPT = pathlib.Path(__file__).with_name("options.js").read_text()
+SUGGEST_SCRIPT = pathlib.Path(__file__).with_name("suggest.js").read_text()
 
 ADDON_ID = "subaddress-reply@swebhosting.de"
 
@@ -70,6 +71,69 @@ class ReplyTest(unittest.TestCase):
     def use_separators(self, separators):
         self.addCleanup(self.change_separators, "+-")
         self.assertEqual(separators, self.change_separators(separators))
+
+    def suggest(self, *steps, replied_to=None):
+        return self.thunderbird.run(SUGGEST_SCRIPT, ADDON_ID, steps, replied_to)
+
+    def test_suggests_subaddress_for_recipient(self):
+        self.assertEqual(
+            [["tim+a-company@mymail.tld", "Tim <tim+a-company@mymail.tld>"]],
+            self.suggest({"to": ["Info <info@A-Company.tld>", "other@example.org"]}),
+        )
+
+    def test_uses_edited_suggestion(self):
+        self.assertEqual(
+            [["tim+gmail@mymail.tld", "Tim <tim+anna@mymail.tld>"]],
+            self.suggest({"to": ["anna@gmail.com"], "edit": "tim+anna@mymail.tld"}),
+        )
+
+    def test_suggests_new_subaddress_after_changing_recipient(self):
+        self.assertEqual(
+            [
+                ["tim+first@mymail.tld", "Tim <tim+first@mymail.tld>"],
+                ["tim+second@mymail.tld", "Tim <tim+second@mymail.tld>"],
+            ],
+            self.suggest({"to": ["info@first.tld"]}, {"to": ["info@second.tld"]}),
+        )
+
+    def test_suggests_subaddress_of_primary_address_in_reply(self):
+        self.assertEqual(
+            [["tim+sender@mymail.tld", "Tim <tim+sender@mymail.tld>"]],
+            self.suggest({}, replied_to="tim+list@mymail.tld"),
+        )
+
+    def test_suggests_valid_subaddress_for_unusual_domains(self):
+        for domain, suffix in {
+            "müller-straße.de": "muller-strasse",
+            "пример.рф": "xn--e1afmkfd",
+            "xn--mller-kva.de": "xn--mller-kva",
+            "a_b!c..d.tld": "a_bc.d",
+            "[192.168.1.1]": "192.168.1",
+            "localhost": "localhost",
+            "x" * 60 + "-" + "y" * 20 + ".tld": "x" * 60,
+        }.items():
+            with self.subTest(domain):
+                address = f"tim+{suffix}@mymail.tld"
+                self.assertEqual([[address, f"Tim <{address}>"]], self.suggest({"to": ["info@" + domain]}))
+
+    def test_ignores_manipulated_recipients(self):
+        for recipient in (
+            '"tim+a, evil"@mymail.tld',
+            "tim+<script>@mymail.tld",
+            "tim+a@evil.tld@mymail.tld",
+            "tim+=?utf-8?q?a=0D=0ABcc:_evil=40evil.tld?=@mymail.tld",
+        ):
+            with self.subTest(recipient):
+                self.assertEqual("Tim <tim@mymail.tld>", self.reply("To: " + recipient))
+
+    def test_suggests_first_separator(self):
+        self.use_separators("-+")
+        self.assertEqual("tim-example@mymail.tld", self.suggest({"to": ["info@example.org"]})[0][0])
+
+    def test_does_not_suggest_subaddress_without_recipient(self):
+        [[message, sender]] = self.suggest({})
+        self.assertIn("recipient", message)
+        self.assertEqual("Tim <tim@mymail.tld>", sender)
 
     def test_uses_plus_subaddress(self):
         self.assertEqual("Tim <tim+list@mymail.tld>", self.reply("To: tim+list@mymail.tld"))

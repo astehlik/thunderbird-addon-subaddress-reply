@@ -1,8 +1,7 @@
+import { translatePage } from "./i18n.js";
 import { loadSeparators, saveSeparators } from "./settings.js";
 
-for (const element of document.querySelectorAll("[data-i18n]")) {
-    element.textContent = messenger.i18n.getMessage(element.dataset.i18n);
-}
+translatePage();
 
 const input = document.getElementById("separators");
 input.title = messenger.i18n.getMessage("separatorsHint");
