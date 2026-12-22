@@ -49,6 +49,17 @@ This allows you to filter emails depending on the recipient to which they are se
 track if a company is giving your email address to third parties when you embed the company's name
 in your mail address e.g. tim+a-company@mymail.tld
 
+## Catch-all domains
+
+If you receive all mails sent to your own domain, you do not need this Add-on to reply from the matching address.
+Thunderbird has a setting for it: open the Account Settings, enable "Reply from this identity when delivery headers match"
+and enter `*@mymail.tld`.
+
+Add each subdomain separately: `*@mymail.tld, *@shop.mymail.tld`. Thunderbird does not support `*@*.mymail.tld`.
+
+Thunderbird does not add your name to the sender in this case. If you use both, the Thunderbird setting takes precedence
+for replies.
+
 ## Settings
 
 You can change the separators in the settings of the Add-on. The default is `+-`.
