@@ -7,12 +7,13 @@ It requires Thunderbird 128 or newer.
 
 An example:
 
-1. Your primary mail address is tim@mymail.tld
-2. You receive a mail to the subaddress tim+mailinglists@mymail.tld
-3. When you reply to this mail the sender is set to tim+mailinglists@mymail.tld by this Add-on
+1. Your primary mail address is tim@mymail.example
+2. You receive a mail to the subaddress tim+mailinglists@mymail.example
+3. When you reply to this mail the sender is set to tim+mailinglists@mymail.example by this Add-on
 
-For new messages, enter a recipient and click "Subaddress" in the toolbar of the compose window. For info@a-company.tld the
-Add-on suggests tim+a-company@mymail.tld as the sender. You can change the suggestion before you use it.
+For new messages, enter a recipient and click "Subaddress" in the toolbar of the compose window. For
+info@a-company.example the Add-on suggests tim+a-company@mymail.example as the sender. You can change the
+suggestion before you use it.
 
 The Add-on can also save the subaddress in the contact of the recipient. Activate this in the settings and click "Use and save
 in contact". When you enter this contact as the first recipient of a new message, the Add-on sets the sender automatically. It
@@ -42,20 +43,21 @@ This means you can add suffixes to your primary mail address and get an unlimite
 
 Postfix or Gmail use `+` as a separator by default, qmail uses `-`.
 
-This means when your primary address is tim@mymail.tld you will also receive mails that are sent
-to tim+mailinglists@mymail.tld or tim+shopping@mymail.tld.
+This means when your primary address is tim@mymail.example you will also receive mails that are sent
+to tim+mailinglists@mymail.example or tim+shopping@mymail.example.
 
 This allows you to filter emails depending on the recipient to which they are sent. It also allows you to
 track if a company is giving your email address to third parties when you embed the company's name
-in your mail address e.g. tim+a-company@mymail.tld
+in your mail address e.g. tim+a-company@mymail.example
 
 ## Catch-all domains
 
 If you receive all mails sent to your own domain, you do not need this Add-on to reply from the matching address.
 Thunderbird has a setting for it: open the Account Settings, enable "Reply from this identity when delivery headers match"
-and enter `*@mymail.tld`.
+and enter `*@mymail.example`.
 
-Add each subdomain separately: `*@mymail.tld, *@shop.mymail.tld`. Thunderbird does not support `*@*.mymail.tld`.
+Add each subdomain separately: `*@mymail.example, *@shop.mymail.example`. Thunderbird does not support
+`*@*.mymail.example`.
 
 Thunderbird does not add your name to the sender in this case. If you use both, the Thunderbird setting takes precedence
 for replies.
@@ -65,11 +67,11 @@ for replies.
 You can change the separators in the settings of the Add-on. The default is `+-`.
 
 The order matters: if several addresses match, the first separator wins. It is also used for
-suggestions. With `+-` that is tim+shopping@mymail.tld rather than
-tim-shopping@mymail.tld.
+suggestions. With `+-` that is tim+shopping@mymail.example rather than
+tim-shopping@mymail.example.
 
-To use addresses like tim.shopping@mymail.tld, add a dot at the end: `+-.`. Only do this if addresses like
-tim.miller@mymail.tld do not belong to someone else, otherwise you could reply with their address.
+To use addresses like tim.shopping@mymail.example, add a dot at the end: `+-.`. Only do this if addresses like
+tim.miller@mymail.example do not belong to someone else, otherwise you could reply with their address.
 
 ## Known limitations
 

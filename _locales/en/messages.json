@@ -9,13 +9,13 @@
         "message": "Only special characters without spaces, for example +-"
     },
     "separatorsExample": {
-        "message": "Characters between your address and the suffix, for example the + in tim+shopping@mymail.tld."
+        "message": "Characters between your address and the suffix, for example the + in tim+shopping@mymail.example."
     },
     "separatorsOrder": {
         "message": "The order matters: if several addresses match, the first separator wins."
     },
     "separatorsDot": {
-        "message": "Only add a dot if addresses like tim.miller@mymail.tld do not belong to someone else."
+        "message": "Only add a dot if addresses like tim.miller@mymail.example do not belong to someone else."
     },
     "suggestButton": {
         "message": "Subaddress"

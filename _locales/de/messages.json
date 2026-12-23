@@ -9,13 +9,13 @@
         "message": "Nur Sonderzeichen ohne Leerzeichen, zum Beispiel +-"
     },
     "separatorsExample": {
-        "message": "Zeichen zwischen Adresse und Zusatz, zum Beispiel das + in tim+shopping@mymail.tld."
+        "message": "Zeichen zwischen Adresse und Zusatz, zum Beispiel das + in tim+shopping@mymail.example."
     },
     "separatorsOrder": {
         "message": "Die Reihenfolge zählt: Passen mehrere Adressen, gilt das erste Trennzeichen."
     },
     "separatorsDot": {
-        "message": "Einen Punkt nur ergänzen, wenn Adressen wie tim.miller@mymail.tld nicht jemand anderem gehören."
+        "message": "Einen Punkt nur ergänzen, wenn Adressen wie tim.miller@mymail.example nicht jemand anderem gehören."
     },
     "suggestButton": {
         "message": "Subadresse"
